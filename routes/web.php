@@ -128,3 +128,6 @@ Route::fallback(function() {
 // Criar eventos
 Route::get('/eventos/criar', [EventoController::class, 'create'])
     ->name('eventos.create');
+
+Route::post('/eventos', [EventoController::class, 'store'])
+    ->name('eventos.store');

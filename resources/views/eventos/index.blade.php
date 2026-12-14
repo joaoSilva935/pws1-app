@@ -4,6 +4,7 @@
 
 @section('conteudo')
     <p><a href="/" class="botao">Voltar ao início</a></p>
+    <p><a href="{{ route('eventos.create') }}" class="botao">Criar Evento</a></p>
     <h1>Eventos @if ($tipo) - ({{ ucfirst($tipo) }})@endif</h1>
 
     <hr>

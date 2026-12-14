@@ -88,9 +88,22 @@ class EventoController extends Controller
     /**
      * Armazenar um novo recurso criado no armazenamento.
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
-        dd($request->all());
+        // dd($request->all());
+        $dados = $request->validate([
+            'titulo' => ['required', 'string', 'max:150'],
+            'tipo_id' => ['required', 'exists:tipos,id'],
+            'data' => ['required', 'date', 'after_or_equal:today'],
+            'local' => ['required', 'string', 'max:100'],
+            'vagas' => ['required', 'integer', 'min:1', 'max:500'],
+            'descricao' => ['required', 'string', 'max:2000']
+        ]);
+
+        $evento = Evento::create($dados);
+
+        return redirect()->route('eventos.show', $evento)
+            ->with('sucesso', 'Evento criado.');
     }
     /**
      * Mostrar um recurso específico.
