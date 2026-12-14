@@ -125,3 +125,6 @@ Route::get('/eventos/{evento}', [EventoController::class, 'show'])
 Route::fallback(function() {
     return response()->view('errors.404', [], 404);
 });
+// Criar eventos
+Route::get('/eventos/criar', [EventoController::class, 'create'])
+    ->name('eventos.create');

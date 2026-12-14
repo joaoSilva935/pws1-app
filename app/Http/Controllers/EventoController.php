@@ -80,14 +80,17 @@ class EventoController extends Controller
      */
     public function create()
     {
-        //
+        return view('eventos.create', [
+            'evento' => new Evento(),
+            'tipos' => Tipo::orderBy('nome')->get(),
+        ]);
     }
     /**
      * Armazenar um novo recurso criado no armazenamento.
      */
     public function store(Request $request)
     {
-        //
+        dd($request->all());
     }
     /**
      * Mostrar um recurso específico.
